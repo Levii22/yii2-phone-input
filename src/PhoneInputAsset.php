@@ -11,14 +11,13 @@ use yii\web\AssetBundle;
 class PhoneInputAsset extends AssetBundle
 {
     /** @var string */
-    public $sourcePath = '@vendor/jackocnr/intl-tel-input/build';
+    public $sourcePath = '@vendor/npm-asset/intl-tel-input/dist';
     /** @var array */
-    public $css = ['css/intlTelInput.css'];
+    public $css = ['css/intlTelInput.min.css'];
     /** @var array */
     public $js = [
-        'js/utils.js',
-        'js/intlTelInput-jquery.js',
+        'js/intlTelInputWithUtils.min.js',
     ];
     /** @var array */
-    public $depends = ['yii\web\JqueryAsset'];
+    public $depends = [];
 }

@@ -16,11 +16,11 @@ use yii\db\BaseActiveRecord;
 class PhoneInputBehavior extends AttributeBehavior
 {
     /**
-     * @var int
+     * @var PhoneNumberFormat|int
      */
     public $saveformat = PhoneNumberFormat::E164;
     /**
-     * @var int
+     * @var PhoneNumberFormat|int
      */
     public $displayFormat = PhoneNumberFormat::INTERNATIONAL;
     /**
@@ -28,12 +28,12 @@ class PhoneInputBehavior extends AttributeBehavior
      */
     public $phoneAttribute = 'phone';
     /**
-     * @var string
+     * @var string|null
      */
     public $default_region;
 
     /**
-     * @var string
+     * @var string|null
      */
     public $countryCodeAttribute = null;
 
@@ -69,8 +69,8 @@ class PhoneInputBehavior extends AttributeBehavior
             foreach ($attributes as $attribute) {
                 if (is_string($attribute) && $this->owner->$attribute) {
                     try {
-                        $phoneValue = $this->getPhoneUtil()->parse($this->owner->$attribute, $this->default_region);
-                        $this->owner->$attribute = $this->getPhoneUtil()->format($phoneValue, $this->saveformat);
+                        $phoneValue = $this->getPhoneUtil()->parse((string) $this->owner->$attribute, $this->default_region);
+                        $this->owner->$attribute = $this->getPhoneUtil()->format($phoneValue, $this->resolveFormat($this->saveformat));
                         if ($this->countryCodeAttribute != null) {
                             $this->owner->{$this->countryCodeAttribute} = $phoneValue->getCountryCode();
                         }
@@ -82,7 +82,7 @@ class PhoneInputBehavior extends AttributeBehavior
     }
 
     /**
-     * @param $event
+     * @param Event $event
      */
     public function formatAttributes($event)
     {
@@ -91,13 +91,22 @@ class PhoneInputBehavior extends AttributeBehavior
             foreach ($attributes as $attribute) {
                 if (is_string($attribute) && $this->owner->$attribute) {
                     try {
-                        $phoneValue = $this->getPhoneUtil()->parse($this->owner->$attribute, $this->default_region);
-                        $this->owner->$attribute = $this->getPhoneUtil()->format($phoneValue, $this->displayFormat);
+                        $phoneValue = $this->getPhoneUtil()->parse((string) $this->owner->$attribute, $this->default_region);
+                        $this->owner->$attribute = $this->getPhoneUtil()->format($phoneValue, $this->resolveFormat($this->displayFormat));
                     } catch (NumberParseException $e) {
                     }
                 }
             }
         }
+    }
+
+    /**
+     * @param PhoneNumberFormat|int $format
+     * @return PhoneNumberFormat
+     */
+    protected function resolveFormat($format): PhoneNumberFormat
+    {
+        return $format instanceof PhoneNumberFormat ? $format : PhoneNumberFormat::from($format);
     }
 
     /**

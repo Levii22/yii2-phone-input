@@ -18,7 +18,7 @@ class PhoneInput extends InputWidget
     /** @var array Default widget options of the HTML tag */
     public $defaultOptions = ['autocomplete' => "off",'class'=>'form-control'];
     /**
-     * @link https://github.com/jackocnr/intl-tel-input#options More information about JS-widget options.
+     * @link https://intl-tel-input.com/docs/options More information about JS-widget options.
      * @var array Options of the JS-widget
      */
     public $jsOptions = [];
@@ -28,26 +28,51 @@ class PhoneInput extends InputWidget
         parent::init();
         PhoneInputAsset::register($this->view);
         $id = ArrayHelper::getValue($this->options, 'id');
-        $jsOptions = $this->jsOptions ? Json::encode($this->jsOptions) : "";
+        $jsOptions = $this->jsOptions;
+        if (array_key_exists('allowExtensions', $jsOptions) && !array_key_exists('allowNumberExtensions', $jsOptions)) {
+            $jsOptions['allowNumberExtensions'] = $jsOptions['allowExtensions'];
+            unset($jsOptions['allowExtensions']);
+        }
+        $idJson = Json::encode($id);
+        $jsOptionsJson = empty($jsOptions) ? '{}' : Json::encode($jsOptions);
         $jsInit = <<<JS
-(function ($) {
+(function () {
     "use strict";
-    $('#$id').intlTelInput($jsOptions);
-})(jQuery);
+    var input = document.getElementById($idJson);
+    if (!input || !window.intlTelInput) {
+        return;
+    }
+    window.intlTelInput(input, $jsOptionsJson);
+})();
 JS;
         $this->view->registerJs($jsInit);
         if ($this->hasModel()) {
             $js = <<<JS
-(function ($) {
+(function () {
     "use strict";
-    $('#$id')
-    .parents('form')
-    .on('submit', function() {
-        $('#$id')
-        .val($('#$id')
-        .intlTelInput('getNumber'));
-    });
-})(jQuery);
+    var input = document.getElementById($idJson);
+    var form = input ? (input.form || input.closest('form')) : null;
+    if (!form) {
+        return;
+    }
+    var updateInputValue = function () {
+        var iti = window.intlTelInput ? window.intlTelInput.getInstance(input) : null;
+        if (iti) {
+            input.value = iti.getNumber();
+        }
+    };
+    if (window.jQuery) {
+        window.jQuery(form).on('submit', function () {
+            var activeForm = window.jQuery(form).data('yiiActiveForm');
+            if (activeForm && activeForm.settings && activeForm.settings.validateOnSubmit && !activeForm.validated) {
+                return;
+            }
+            updateInputValue();
+        }).on('beforeSubmit', updateInputValue);
+    } else {
+        form.addEventListener('submit', updateInputValue);
+    }
+})();
 JS;
             $this->view->registerJs($js);
         }
