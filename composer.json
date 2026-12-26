@@ -1,5 +1,5 @@
 {
-    "name": "borales/yii2-phone-input",
+    "name": "levii22/yii2-phone-input",
     "description": "Yii2 International telephone numbers - Asset Bundle, Behavior, Validator, Widget",
     "keywords": [
         "yii2",
@@ -11,19 +11,27 @@
     "prefer-stable": true,
     "license": "BSD-3-Clause",
     "type": "yii2-extension",
-    "homepage": "https://github.com/Borales/yii2-phone-input",
+    "homepage": "https://github.com/Levii22/yii2-phone-input",
     "support": {
-        "issues": "https://github.com/Borales/yii2-phone-input/issues?state=open",
-        "source": "https://github.com/Borales/yii2-phone-input"
+        "issues": "https://github.com/Levii22/yii2-phone-input/issues?state=open",
+        "source": "https://github.com/Levii22/yii2-phone-input"
     },
-    "authors": [{
-        "name": "Borales (Alexandr Bordun)",
-        "email": "bordun.alexandr@gmail.com"
-    }],
+    "authors": [
+        {
+            "name": "Borales (Alexandr Bordun)",
+            "email": "bordun.alexandr@gmail.com"
+        },
+        {
+            "name": "Levi"
+        }
+    ],
     "autoload": {
         "psr-4": {
             "borales\\extensions\\phoneInput\\": "src/"
         }
+    },
+    "replace": {
+        "borales/yii2-phone-input": "self.version"
     },
     "repositories": [{
         "type": "composer",

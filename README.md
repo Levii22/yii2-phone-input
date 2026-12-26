@@ -17,14 +17,10 @@ Demo & options documentation: [https://intl-tel-input.com](https://intl-tel-inpu
 
 ## Installation
 
-Add the VCS repository and `asset-packagist.org` to your `composer.json`:
+Ensure `https://asset-packagist.org` is configured in your root `composer.json` (standard in Yii2 apps):
 
 ```json
 "repositories": [
-    {
-        "type": "vcs",
-        "url": "https://github.com/Levii22/yii2-phone-input.git"
-    },
     {
         "type": "composer",
         "url": "https://asset-packagist.org"
@@ -35,7 +31,7 @@ Add the VCS repository and `asset-packagist.org` to your `composer.json`:
 Then require the extension:
 
 ```bash
-composer require "borales/yii2-phone-input:^1.0"
+composer require "levii22/yii2-phone-input:^1.0"
 ```
 
 ## Usage

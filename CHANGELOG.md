@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 1.0.1 (December 26, 2026)
+
+- Renamed Composer package from `borales/yii2-phone-input` to `levii22/yii2-phone-input` (with `"replace": { "borales/yii2-phone-input": "self.version" }`) for Packagist publishing. PHP namespace `borales\extensions\phoneInput` remains unchanged.
+
 ## 1.0.0 (December 26, 2026)
 
 ### Breaking Changes
